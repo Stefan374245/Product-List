@@ -23,15 +23,15 @@
         <dd>
           <data [value]="product()!.stock">{{ product()!.stock }} Stück</data>
         </dd>
-        <dt>Preis pro Stück (€):</dt>
+        <dt>Preis pro Stück:</dt>
         <dd>
-          <data [value]="product()!.price">{{ product()!.price | number:'1.2-2' }}</data>
+          <data [value]="product()!.price">{{ product()!.price | currency:'EUR':'symbol':'1.2-2':'de-DE' }}</data>
         </dd>
       </dl>
     </section>
   </article>
 } @else {
-  <div style="text-align: center; padding: 40px;">
+  <div class="product-detail__not-found">
     <p>Produkt nicht gefunden.</p>
     <a routerLink="/products" class="btn btn--primary">Zurück zur Liste</a>
   </div>

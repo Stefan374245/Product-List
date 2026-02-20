@@ -1,24 +1,13 @@
-<div class="container">
-  <div class="product-table-wrapper">
-    @switch (viewState()) {
-      @case ('loading') {
-        <div class="product-form__loading">
-          <p>Lade Produkte...</p>
-        </div>
-      }
-      @case ('error') {
-        <div class="product-form__error">
-          <strong>Fehler:</strong> {{ error() }}
-          <button (click)="refreshProducts()" class="btn btn--secondary">Erneut versuchen</button>
-        </div>
-      }
-      @case ('empty') {
-        <div class="product-form__empty">
-          <p>Keine Produkte gefunden.</p>
-        </div>
-      }
-      @case ('success') {
-        <table class="product-table">
+<app-state-wrapper
+  [state]="viewState()"
+  [errorMessage]="error() || 'Ein Fehler ist aufgetreten'"
+  loadingText="Lade Produkte..."
+  emptyText="Keine Produkte gefunden."
+  (retry)="refreshProducts()">
+
+  <div class="container">
+    <div class="product-table-wrapper">
+      <table class="product-table">
           <thead>
             <tr>
               <th>Produkt</th>
@@ -34,7 +23,7 @@
                 <td>{{ product.name }}</td>
                 <td>{{ product.description }}</td>
                 <td>{{ product.stock }}</td>
-                <td>{{ product.price | number:'1.2-2' }}</td>
+                <td>{{ product.price | currency:'EUR':'symbol':'1.2-2':'de-DE' }}</td>
                 <td>
                   <button class="btn--view" aria-label="Details anzeigen"></button>
                 </td>
@@ -42,7 +31,7 @@
             }
           </tbody>
         </table>
-      }
-    }
+    </div>
   </div>
-</div>
+
+</app-state-wrapper>

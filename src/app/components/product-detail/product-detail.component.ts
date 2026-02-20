@@ -1,12 +1,12 @@
 import { Component, OnInit, signal, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { DecimalPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { Product, ProductService } from '../../core';
 import { SupabaseService } from '../../core/services/supabase.service';
 
 @Component({
   selector: 'app-product-detail',
-  imports: [RouterLink, DecimalPipe],
+  imports: [RouterLink, CurrencyPipe],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.scss'
 })

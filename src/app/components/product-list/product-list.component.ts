@@ -1,11 +1,12 @@
 import { Component, effect, inject, computed } from '@angular/core';
 import { Router } from '@angular/router';
-import { DecimalPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { ProductService } from '../../core';
+import { StateWrapperComponent } from '../../shared/components/state-wrapper/state-wrapper.component';
 
 @Component({
   selector: 'app-product-list',
-  imports: [DecimalPipe],
+  imports: [CurrencyPipe, StateWrapperComponent],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss'
 })
