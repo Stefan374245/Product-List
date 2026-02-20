@@ -1,0 +1,14 @@
+@use "../../../styles/abstract/variables" as v;
+@use "../../../styles/abstract/svg";
+
+.product-form__error {
+  margin: 20px;
+  padding: 15px;
+  background: #fee;
+  border-radius: 4px;
+}
+
+.product-form__loading, .product-form__empty {
+  text-align: center;
+  padding: 40px;
+}

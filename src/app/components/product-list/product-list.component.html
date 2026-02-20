@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="product-table-wrapper">
+    @switch (viewState()) {
+      @case ('loading') {
+        <div class="product-form__loading">
+          <p>Lade Produkte...</p>
+        </div>
+      }
+      @case ('error') {
+        <div class="product-form__error">
+          <strong>Fehler:</strong> {{ error() }}
+          <button (click)="refreshProducts()" class="btn btn--secondary">Erneut versuchen</button>
+        </div>
+      }
+      @case ('empty') {
+        <div class="product-form__empty">
+          <p>Keine Produkte gefunden.</p>
+        </div>
+      }
+      @case ('success') {
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th>Produkt</th>
+              <th>Beschreibung</th>
+              <th>Lagerbestand</th>
+              <th>Preis(€)</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of products(); track product.id) {
+              <tr (click)="viewProductDetails(product.id)">
+                <td>{{ product.name }}</td>
+                <td>{{ product.description }}</td>
+                <td>{{ product.stock }}</td>
+                <td>{{ product.price | number:'1.2-2' }}</td>
+                <td>
+                  <button class="btn--view" aria-label="Details anzeigen"></button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    }
+  </div>
+</div>

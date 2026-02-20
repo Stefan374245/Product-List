@@ -1,0 +1,11 @@
+/* You can add global styles to this file, and also import other style files */
+
+// Import base styles
+@use './styles/base/reset';
+@use './styles/base/fonts';
+
+// Import layout
+@use './styles/layout/layout';
+
+// Import components
+@use './styles/components/components';

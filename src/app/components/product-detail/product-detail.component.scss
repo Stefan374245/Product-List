@@ -1,0 +1,7 @@
+@use '../../../styles/abstract/variables' as v;
+@use '../../../styles/abstract/svg';
+@use '../../../styles/components/components';
+
+.product-detail__not-found {
+  text-align: center; padding: 40px;
+}

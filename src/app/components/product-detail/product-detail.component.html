@@ -1,0 +1,38 @@
+@if (product()) {
+  <article class="product-detail">
+    <header class="product-detail__header">
+      <h1>{{ product()!.name }}</h1>
+      <div>
+        <button class="btn--edit" aria-label="Details editieren" (click)="editProduct()" [disabled]="loading()"></button>
+        <button class="btn--delete" aria-label="Details löschen" (click)="deleteProduct()" [disabled]="loading()"></button>
+      </div>
+    </header>
+    <section aria-labelledby="description">
+      <h2 id="description">Beschreibung</h2>
+      <p>{{ product()!.description }}</p>
+    </section>
+    <section aria-labelledby="specs">
+      <h2 id="specs">Spezifikationen</h2>
+      <p>
+        {{ product()!.specs }}
+      </p>
+    </section>
+    <section>
+      <dl>
+        <dt>Lagerbestand:</dt>
+        <dd>
+          <data [value]="product()!.stock">{{ product()!.stock }} Stück</data>
+        </dd>
+        <dt>Preis pro Stück (€):</dt>
+        <dd>
+          <data [value]="product()!.price">{{ product()!.price | number:'1.2-2' }}</data>
+        </dd>
+      </dl>
+    </section>
+  </article>
+} @else {
+  <div style="text-align: center; padding: 40px;">
+    <p>Produkt nicht gefunden.</p>
+    <a routerLink="/products" class="btn btn--primary">Zurück zur Liste</a>
+  </div>
+}

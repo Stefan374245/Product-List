@@ -1,0 +1,90 @@
+<section class="product-form">
+  <header class="product-form__header">
+    <h1>{{ isEditMode() ? 'Produkt bearbeiten' : 'Produkt erstellen' }}</h1>
+    <a routerLink="/products" class="btn--close" aria-label="Schließen"></a>
+  </header>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <fieldset class="product-form__fieldset--vert">
+      <legend>Produktinformation</legend>
+
+      <label for="product-name">Produkt Name: *</label>
+      <input type="text" id="product-name" formControlName="name" [disabled]="loading()" />
+      @if (name?.invalid && name?.touched) {
+        <p class="product-form__error">
+          @if (name?.errors?.['required']) {
+            <span>Produktname ist erforderlich.</span>
+          }
+          @if (name?.errors?.['minlength']) {
+            <span>Produktname muss mindestens 3 Zeichen lang sein.</span>
+          }
+        </p>
+      }
+
+      <label for="description">Beschreibung: *</label>
+      <textarea id="description" formControlName="description" rows="4" [disabled]="loading()"></textarea>
+      @if (description?.invalid && description?.touched) {
+        <p class="product-form__error">
+          @if (description?.errors?.['required']) {
+            <span>Beschreibung ist erforderlich.</span>
+          }
+          @if (description?.errors?.['minlength']) {
+            <span>Beschreibung muss mindestens 10 Zeichen lang sein.</span>
+          }
+        </p>
+      }
+
+      <label for="specs">Spezifikationen: *</label>
+      <input type="text" id="specs" formControlName="specs" [disabled]="loading()" />
+      @if (specs?.invalid && specs?.touched) {
+        <p class="product-form__error">
+          @if (specs?.errors?.['required']) {
+            <span>Spezifikationen sind erforderlich.</span>
+          }
+        </p>
+      }
+    </fieldset>
+
+    <fieldset class="product-form__fieldset--hori">
+      <legend>Lagerbestand &amp; Preis</legend>
+
+      <label for="stock">Lagerbestand: *</label>
+      <input type="number" id="stock" formControlName="stock" min="0" [disabled]="loading()" />
+      @if (stock?.invalid && stock?.touched) {
+        <p class="product-form__error">
+          @if (stock?.errors?.['required']) {
+            <span>Lagerbestand ist erforderlich.</span>
+          }
+          @if (stock?.errors?.['min']) {
+            <span>Lagerbestand muss mindestens 0 sein.</span>
+          }
+        </p>
+      }
+
+      <label for="price">Preis pro Stück (€): *</label>
+      <input type="number" id="price" formControlName="price" step="0.01" min="0.01" [disabled]="loading()" />
+      @if (price?.invalid && price?.touched) {
+        <p class="product-form__error">
+          @if (price?.errors?.['required']) {
+            <span>Preis ist erforderlich.</span>
+          }
+          @if (price?.errors?.['min']) {
+            <span>Preis muss mindestens 0.01 sein.</span>
+          }
+        </p>
+      }
+    </fieldset>
+
+    @if (errorMessage()) {
+      <p class="product-form__error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" class="btn btn--primary" [disabled]="loading()">
+      @if (!loading()) {
+        <span>{{ isEditMode() ? 'Produkt aktualisieren' : 'Produkt hinzufügen' }}</span>
+      } @else {
+        <span>Wird gespeichert...</span>
+      }
+    </button>
+  </form>
+</section>
