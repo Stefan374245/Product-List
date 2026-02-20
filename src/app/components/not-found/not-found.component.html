@@ -1,0 +1,26 @@
+<div class="not-found">
+  <div class="not-found__content">
+    <h1 class="not-found__title">404</h1>
+    <h2 class="not-found__subtitle">Seite nicht gefunden</h2>
+    <p class="not-found__message">
+      Die von Ihnen gesuchte Seite existiert leider nicht oder wurde verschoben.
+    </p>
+    
+    <div class="not-found__actions">
+      <a [routerLink]="['/products']" class="btn btn--primary">
+        Zurück zur Produktliste
+      </a>
+      <button (click)="goBack()" class="btn btn--secondary">
+        Zurück zur vorherigen Seite
+      </button>
+    </div>
+    
+    <div class="not-found__suggestions">
+      <h3>Hilfreiche Links:</h3>
+      <ul>
+        <li><a [routerLink]="['/products']">Produktliste</a></li>
+        <li><a [routerLink]="['/products', 'new']">Neues Produkt erstellen</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
