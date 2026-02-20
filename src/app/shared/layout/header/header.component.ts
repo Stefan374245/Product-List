@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
-import { Router, RouterLink, NavigationEnd } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { Router, RouterLink, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { RouteData } from '../../../app.routes';
 
 @Component({
   selector: 'app-header',
@@ -8,32 +9,72 @@ import { filter } from 'rxjs/operators';
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
-export class HeaderComponent {
-  path = '';
-  btn_text = 'Neues Produkt';
+export class HeaderComponent implements OnInit {
+  pageType: 'list' | 'detail' | 'new' | 'edit' = 'list';
+  buttonText = 'Neues Produkt';
+  buttonRoute: string[] = ['/products', 'new'];
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private activatedRoute: ActivatedRoute
+  ) {}
+
+  /**
+   * Returns the router link as array for type-safe navigation
+   * Array syntax provides automatic URL encoding and better readability
+   */
+  get routerLink(): string[] {
+    return this.buttonRoute;
+  }
+
+  /**
+   * Returns CSS class modifier based on current page type
+   */
+  get isPrimaryButton(): boolean {
+    return this.pageType === 'list';
+  }
+
+  get isSecondaryButton(): boolean {
+    return this.pageType !== 'list';
+  }
 
   ngOnInit(): void {
-    // Prüfe beim Start
-    this.checkUrl(this.router.url);
+    // Load initial route data
+    this.updateHeaderFromRoute();
 
-    // Prüfe bei jeder Route-Änderung
+    // Update header on route changes
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
-      .subscribe((event) => {
-        this.checkUrl(event.urlAfterRedirects);
+      .subscribe(() => {
+        this.updateHeaderFromRoute();
       });
   }
 
-  private checkUrl(url: string): void {
-    // Prüft ob wir auf einer Detail-Seite (/products/1) oder New-Seite (/products/new) sind
-    if (url.match(/\/products\/\d+/) || url.includes('/products/new')) {
-      this.path = 'detail';
-      this.btn_text = 'Zurück zur Liste';
+  /**
+   * Updates header configuration from active route data
+   * No URL parsing needed - clean and type-safe approach
+   */
+  private updateHeaderFromRoute(): void {
+    // Get the first child route (the actual page component route)
+    let route = this.activatedRoute.firstChild;
+
+    // Navigate to the deepest child route
+    while (route?.firstChild) {
+      route = route.firstChild;
+    }
+
+    // Extract route data
+    const data = route?.snapshot.data as RouteData | undefined;
+
+    if (data) {
+      this.pageType = data.pageType;
+      this.buttonText = data.headerButtonText;
+      this.buttonRoute = data.headerButtonRoute;
     } else {
-      this.path = '';
-      this.btn_text = 'Neues Produkt';
+      // Fallback for routes without data
+      this.pageType = 'list';
+      this.buttonText = 'Neues Produkt';
+      this.buttonRoute = ['/products', 'new'];
     }
   }
 }

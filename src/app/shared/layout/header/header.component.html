@@ -1,10 +1,10 @@
 <header class="main-header">
 <h1 class="main-header__title">Produkte</h1>
 
-<a [routerLink]="path === 'detail' ? '/products' : '/products/new'" class="btn" [class.btn--primary]="path==''" [class.btn--secondary]="path=='detail'">
-<span>{{btn_text}}</span>
+<a [routerLink]="routerLink" class="btn" [class.btn--primary]="isPrimaryButton" [class.btn--secondary]="isSecondaryButton">
+<span>{{buttonText}}</span>
 
-@if (path !== 'detail') {
+@if (pageType === 'list') {
 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"
 fill="none">
 <path
